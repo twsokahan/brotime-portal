@@ -14,7 +14,7 @@ const DEFAULT_PRINT_FILES_LEAD = '想印實體卡的話：';
 const HOME_LINK_TEXT = '← 看其他兄弟時光';
 const WALLPAPER_PATH = 'wallpaper/';
 const wallpaperLink = ({ title }) =>
-  `<p class="ichiban-link"><a href="${WALLPAPER_PATH}">${escapeHtml(title)}（大家掃 QR code 做桌布，可以先試一次）</a></p>`;
+  `<p class="ichiban-link"><a href="${WALLPAPER_PATH}">${escapeHtml(title)}（大家掃 QR code 做卡片，可以先試一次）</a></p>`;
 const ICHIBAN_LINK = '<p class="ichiban-link"><a href="ichiban/">電子一番賞（不用刮刮卡也能抽）</a></p>';
 const guideLink = (guide) =>
   `<p class="guide-link"><a href="guide/">新手小抄：${escapeHtml(guide.title)}</a></p><p class="hint">可以先傳給第一次來的朋友。</p>`;

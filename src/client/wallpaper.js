@@ -20,7 +20,7 @@ const ENCOURAGE_LABEL = '我想鼓勵';
 const FOOTER_TEXT = '兄弟時光　twsokahan';
 const NAME_FONT_SIZES = [104, 92, 80, 68, 58];
 const REDRAW_DELAY_MS = 200;
-const FILE_NAME = '人生劇場桌布.png';
+const FILE_NAME = '人生劇場_今晚的一句話.png';
 
 const data = JSON.parse(document.getElementById('wallpaper-data').textContent);
 const app = document.getElementById('wallpaper-app');
@@ -213,8 +213,8 @@ function showWallpaper(quote, { reveal }) {
   let redrawTimer;
   let latestRequest = 0;
 
-  const image = el('img', { className: 'wallpaper-preview', alt: `桌布：${quote.text}`, width: WALLPAPER_SIZE.width, height: WALLPAPER_SIZE.height });
-  const save = el('button', { type: 'button', className: 'wallpaper-save', textContent: '存到手機', disabled: true });
+  const image = el('img', { className: 'wallpaper-preview', alt: `卡片：${quote.text}`, width: WALLPAPER_SIZE.width, height: WALLPAPER_SIZE.height });
+  const save = el('button', { type: 'button', className: 'wallpaper-save', textContent: '下載圖片', disabled: true });
   const input = el('input', {
     type: 'text',
     id: 'wallpaper-name',
@@ -247,13 +247,13 @@ function showWallpaper(quote, { reveal }) {
     el('section', { className: reveal ? 'wallpaper-open is-revealing' : 'wallpaper-open' }, [
       el('h1', { textContent: data.title }),
       el('div', { className: 'wallpaper-name' }, [
-        el('label', { htmlFor: 'wallpaper-name', textContent: '最近想鼓勵誰？寫上去，每次拿起手機都會想到他。' }),
+        el('label', { htmlFor: 'wallpaper-name', textContent: '最近想鼓勵誰？寫在卡片上，自己看得到就好。' }),
         input,
         el('small', { textContent: '可以不填。名字只留在你的手機，不會上傳。' }),
       ]),
       el('figure', { className: 'wallpaper-frame' }, [image]),
       save,
-      el('p', { className: 'wallpaper-hint', textContent: '也可以長按上面的圖儲存。存好後，到相簿把它設成鎖定畫面。' }),
+      el('p', { className: 'wallpaper-hint', textContent: '也可以長按上面的圖儲存。下載後，可以把它設成手機桌布，提醒自己要關心這個同學。' }),
     ]),
   );
   redraw();

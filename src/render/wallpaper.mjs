@@ -1,6 +1,6 @@
 import { escapeHtml, jsonForScript } from './html.mjs';
 
-const NO_SCRIPT_LINE = '這個瀏覽器沒有開 JavaScript，做不了桌布；換一個瀏覽器再掃一次。';
+const NO_SCRIPT_LINE = '這個瀏覽器沒有開 JavaScript，做不了卡片；換一個瀏覽器再掃一次。';
 const SERIF_FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap">';
 
 export function renderWallpaperMain({ activity, rel }) {
