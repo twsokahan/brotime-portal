@@ -73,3 +73,39 @@ export function savedQuoteIndex(saved, quoteCount) {
   const index = Number.parseInt(saved, 10);
   return Number.isInteger(index) && index >= 0 && index < quoteCount && String(index) === String(saved) ? index : null;
 }
+
+export const MAX_TEAR_ANGLE = Math.PI / 3;
+export const TEAR_OPEN_ANGLE = Math.PI / 10;
+export const SINGLE_COLUMN_NAME_LENGTH = 4;
+
+const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+const easeOutCubic = (t) => 1 - (1 - t) ** 3;
+
+export function tearAngle(pivot, grab, pointer, maxAngle = MAX_TEAR_ANGLE) {
+  const from = Math.atan2(grab[1] - pivot[1], grab[0] - pivot[0]);
+  const to = Math.atan2(pointer[1] - pivot[1], pointer[0] - pivot[0]);
+  return clamp(to - from, 0, maxAngle);
+}
+
+export const tearsOff = (angle) => angle >= TEAR_OPEN_ANGLE;
+
+const FLICKER = Object.freeze({ catchAt: 0.22, catchLight: 0.5, dipAt: 0.36, dipLight: 0.28 });
+
+export function lanternLight(progress) {
+  const t = clamp(progress, 0, 1);
+  const { catchAt, catchLight, dipAt, dipLight } = FLICKER;
+  if (t < catchAt) return catchLight * easeOutCubic(t / catchAt);
+  if (t < dipAt) return catchLight + (dipLight - catchLight) * ((t - catchAt) / (dipAt - catchAt));
+  return dipLight + (1 - dipLight) * easeOutCubic((t - dipAt) / (1 - dipAt));
+}
+
+export function staggeredReveal(elapsed, index, { start, each, stagger }) {
+  return easeOutCubic(clamp((elapsed - start - index * stagger) / each, 0, 1));
+}
+
+export function nameColumns(name) {
+  const chars = Array.from(name);
+  if (chars.length <= SINGLE_COLUMN_NAME_LENGTH) return chars.length ? [chars] : [];
+  const firstColumn = Math.ceil(chars.length / 2);
+  return [chars.slice(0, firstColumn), chars.slice(firstColumn)];
+}

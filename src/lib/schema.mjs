@@ -414,9 +414,23 @@ function checkIchiban(check, ichiban) {
   if (problem !== null) check.fail('ichiban.grades', ICHIBAN_COUNT_PROBLEMS[problem]);
 }
 
+const LANTERN_EDGES = ['centreX', 'top', 'bottom', 'width'];
+
+function checkWallpaperScene(check, scene) {
+  if (!check.object(scene, 'wallpaper.scene')) return;
+  check.text(scene.image, 'wallpaper.scene.image');
+  const positive = (value) => Number.isFinite(value) && value > 0;
+  if (!positive(scene.quoteTop)) check.fail('wallpaper.scene.quoteTop', '要是大於 0 的數字');
+  if (!check.object(scene.lantern, 'wallpaper.scene.lantern')) return;
+  for (const edge of LANTERN_EDGES) {
+    if (!positive(scene.lantern[edge])) check.fail(`wallpaper.scene.lantern.${edge}`, '要是大於 0 的數字');
+  }
+}
+
 function checkWallpaper(check, wallpaper) {
   if (!check.object(wallpaper, 'wallpaper')) return;
   check.text(wallpaper.title, 'wallpaper.title');
+  checkWallpaperScene(check, wallpaper.scene);
   if (!check.list(wallpaper.quotes, 'wallpaper.quotes', 1)) return;
   wallpaper.quotes.forEach((quote, i) => {
     const path = `wallpaper.quotes[${i}]`;

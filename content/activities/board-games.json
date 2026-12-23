@@ -437,6 +437,16 @@
         "text": "不論多麼忙，只要有想與人見面的一念，就一定能擠出時間。",
         "source": "《新・人間革命》第12卷〈新綠〉，約第 75 頁"
       }
-    ]
+    ],
+    "scene": {
+      "image": "wallpaper/board-games-lantern.jpg",
+      "quoteTop": 1900,
+      "lantern": {
+        "centreX": 641,
+        "top": 960,
+        "bottom": 1592,
+        "width": 529
+      }
+    }
   }
 }

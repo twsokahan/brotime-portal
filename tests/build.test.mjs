@@ -258,7 +258,7 @@ const WALLPAPER_PAGE = 'a/brunch/wallpaper/index.html';
 
 const withWallpaper = () => ({
   ...readyActivity(),
-  wallpaper: { title: '謝幕・今晚的一句話', quotes: [{ text: '要真心誠意重視一個人。', source: '《新・人間革命》第21卷〈人性外交〉，約第 108 頁' }] },
+  wallpaper: { title: '謝幕・今晚的一句話', quotes: [{ text: '要真心誠意重視一個人。', source: '《新・人間革命》第21卷〈人性外交〉，約第 108 頁' }], scene: { image: 'wallpaper/brunch-lantern.jpg', quoteTop: 1900, lantern: { centreX: 641, top: 960, bottom: 1592, width: 529 } } },
 });
 
 test('an activity with a wallpaper setting gets a wallpaper page that loads its script, carries the quotes and leaves LINE', () => {
@@ -267,6 +267,7 @@ test('an activity with a wallpaper setting gets a wallpaper page that loads its 
   assert.ok(html.includes('<script type="module" src="../../../js/wallpaper.js"></script>'));
   assert.ok(html.includes('<title>謝幕・今晚的一句話｜兄弟早午餐會</title>'));
   assert.ok(html.includes('要真心誠意重視一個人。'));
+  assert.ok(html.includes('"url":"../../../wallpaper/brunch-lantern.jpg"'));
   assert.ok(html.includes('openExternalBrowser'));
   assert.ok(html.includes('<div class="back"><a href="../../../a/brunch/">← 回到兄弟早午餐會</a></div>'));
 });

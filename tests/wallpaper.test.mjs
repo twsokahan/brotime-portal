@@ -51,3 +51,42 @@ test('a saved quote index is used only when it is a whole number within the quot
   assert.equal(savedQuoteIndex('1.5', 5), null);
   assert.equal(savedQuoteIndex(null, 5), null);
 });
+
+import { MAX_TEAR_ANGLE, lanternLight, nameColumns, staggeredReveal, tearAngle, tearsOff } from '../src/lib/wallpaper.mjs';
+
+test('the stub turns by the angle the finger has swept around the corner it hangs from', () => {
+  assert.equal(tearAngle([0, 0], [100, 0], [100, 0]), 0);
+  assert.ok(Math.abs(tearAngle([0, 0], [100, 0], [100, 100]) - Math.PI / 4) < 1e-9);
+});
+
+test('the stub never turns backwards and stops at the widest angle', () => {
+  assert.equal(tearAngle([0, 0], [100, 0], [100, -50]), 0);
+  assert.equal(tearAngle([0, 0], [100, 0], [0, 100]), MAX_TEAR_ANGLE);
+});
+
+test('a small pull springs back and a clear pull tears the stub off', () => {
+  assert.equal(tearsOff(0.1), false);
+  assert.equal(tearsOff(0.5), true);
+});
+
+test('the lantern catches, dips once and then settles fully lit', () => {
+  assert.equal(lanternLight(0), 0);
+  assert.equal(lanternLight(1), 1);
+  assert.equal(lanternLight(5), 1);
+  assert.ok(lanternLight(0.22) > lanternLight(0.36));
+  assert.ok(lanternLight(0.36) < lanternLight(0.6));
+});
+
+test('quote lines rise one after another', () => {
+  const timing = { start: 100, each: 200, stagger: 50 };
+  assert.equal(staggeredReveal(100, 0, timing), 0);
+  assert.equal(staggeredReveal(300, 0, timing), 1);
+  assert.equal(staggeredReveal(140, 1, timing), 0);
+  assert.ok(staggeredReveal(250, 1, timing) > 0 && staggeredReveal(250, 1, timing) < 1);
+});
+
+test('a short name is one column and a longer one is two, read right to left', () => {
+  assert.deepEqual(nameColumns(''), []);
+  assert.deepEqual(nameColumns('王小明'), [['王', '小', '明']]);
+  assert.deepEqual(nameColumns('陳建宏學長'), [['陳', '建', '宏'], ['學', '長']]);
+});

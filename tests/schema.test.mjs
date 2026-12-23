@@ -166,7 +166,7 @@ test('a step tool must be a known tool', () => {
   assert.deepEqual(validateActivity(activity, allFilesExist), ['brunch: steps[2].tool 要是 ichiban、guide、wallpaper 其中之一']);
 });
 
-const WALLPAPER = { title: '謝幕・今晚的一句話', quotes: [{ text: '要真心誠意重視一個人。', source: '《新・人間革命》第21卷〈人性外交〉，約第 108 頁' }] };
+const WALLPAPER = { title: '謝幕・今晚的一句話', quotes: [{ text: '要真心誠意重視一個人。', source: '《新・人間革命》第21卷〈人性外交〉，約第 108 頁' }], scene: { image: 'wallpaper/brunch-lantern.jpg', quoteTop: 1900, lantern: { centreX: 641, top: 960, bottom: 1592, width: 529 } } };
 
 test('an activity may offer the wallpaper maker on one of its steps', () => {
   const activity = readyActivity();
@@ -187,6 +187,15 @@ test('each wallpaper quote needs its text and its source', () => {
   assert.equal(validateActivity(activity, allFilesExist).length, 1);
   activity.wallpaper = { ...WALLPAPER, quotes: [] };
   assert.equal(validateActivity(activity, allFilesExist).length, 1);
+});
+
+test('the wallpaper scene needs its image and where the lantern is', () => {
+  const activity = readyActivity();
+  activity.wallpaper = { ...structuredClone(WALLPAPER), scene: { image: 'wallpaper/brunch-lantern.jpg', quoteTop: 1900, lantern: { centreX: 641, top: 960 } } };
+  assert.deepEqual(validateActivity(activity, allFilesExist), [
+    'brunch: wallpaper.scene.lantern.bottom 要是大於 0 的數字',
+    'brunch: wallpaper.scene.lantern.width 要是大於 0 的數字',
+  ]);
 });
 
 function withGuide() {
