@@ -15,6 +15,7 @@ import { ALL_PATH, coverThumbPath, renderEntryMain, renderHomeMain } from '../sr
 import { renderGuideMain } from '../src/render/guide.mjs';
 import { jsonForScript } from '../src/render/html.mjs';
 import { renderIchibanMain } from '../src/render/ichiban.mjs';
+import { renderWallpaperMain } from '../src/render/wallpaper.mjs';
 import { activityIndexScript, renderSessionMain, renderStatsMain } from '../src/render/stats.mjs';
 import { page } from '../src/render/layout.mjs';
 import { PRIVACY_PATH, renderPrivacyMain } from '../src/render/privacy.mjs';
@@ -32,6 +33,8 @@ const ALL_REL = '../';
 const ACTIVITY_REL = '../../';
 const ICHIBAN_REL = '../../../';
 const GUIDE_REL = '../../../';
+const WALLPAPER_REL = '../../../';
+const WALLPAPER_DESCRIPTION = '拆開今晚的一句話，寫上一個想鼓勵的人，存成手機桌布。';
 const CARD_REL = '../../../../';
 const STATS_REL = '../';
 const SESSION_REL = '../../';
@@ -182,6 +185,18 @@ function ichibanPage({ activity, site, ogUrl }) {
   });
 }
 
+function wallpaperPage({ activity, ogUrl }) {
+  return page({
+    title: `${activity.wallpaper.title}｜${activity.name}`,
+    description: WALLPAPER_DESCRIPTION,
+    rel: WALLPAPER_REL,
+    main: renderWallpaperMain({ activity, rel: WALLPAPER_REL }),
+    scripts: ['js/wallpaper.js'],
+    ogUrl,
+    leaveLine: true,
+  });
+}
+
 function guidePage({ activity, site, ogUrl }) {
   return page({
     title: `${activity.guide.title}｜${activity.name}`,
@@ -279,6 +294,9 @@ export function renderPages({ site, routes, activityFiles }, preview, today = ta
     }
     if (activity.ichiban) {
       pages.push([`${dir}/ichiban/index.html`, ichibanPage({ activity, site, ogUrl: `${ogUrl}ichiban/` })]);
+    }
+    if (activity.wallpaper) {
+      pages.push([`${dir}/wallpaper/index.html`, wallpaperPage({ activity, ogUrl: `${ogUrl}wallpaper/` })]);
     }
     if (activity.guide) {
       pages.push([`${dir}/guide/index.html`, guidePage({ activity, site, ogUrl: `${ogUrl}guide/` })]);

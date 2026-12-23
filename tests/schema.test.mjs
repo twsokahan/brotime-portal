@@ -163,7 +163,30 @@ test('a step can use the ichiban tool only when the activity has an ichiban sett
 test('a step tool must be a known tool', () => {
   const activity = withIchiban();
   activity.steps[2].tool = 'quiz';
-  assert.deepEqual(validateActivity(activity, allFilesExist), ['brunch: steps[2].tool 要是 ichiban、guide 其中之一']);
+  assert.deepEqual(validateActivity(activity, allFilesExist), ['brunch: steps[2].tool 要是 ichiban、guide、wallpaper 其中之一']);
+});
+
+const WALLPAPER = { title: '謝幕・今晚的一句話', quotes: [{ text: '要真心誠意重視一個人。', source: '《新・人間革命》第21卷〈人性外交〉，約第 108 頁' }] };
+
+test('an activity may offer the wallpaper maker on one of its steps', () => {
+  const activity = readyActivity();
+  activity.wallpaper = structuredClone(WALLPAPER);
+  activity.steps[3].tool = 'wallpaper';
+  assert.deepEqual(validateActivity(activity, allFilesExist), []);
+});
+
+test('the wallpaper step needs the wallpaper setting', () => {
+  const activity = readyActivity();
+  activity.steps[3].tool = 'wallpaper';
+  assert.deepEqual(validateActivity(activity, allFilesExist), ['brunch: steps[3].tool 要先有 wallpaper 設定']);
+});
+
+test('each wallpaper quote needs its text and its source', () => {
+  const activity = readyActivity();
+  activity.wallpaper = { ...WALLPAPER, quotes: [{ text: '要真心誠意重視一個人。' }] };
+  assert.equal(validateActivity(activity, allFilesExist).length, 1);
+  activity.wallpaper = { ...WALLPAPER, quotes: [] };
+  assert.equal(validateActivity(activity, allFilesExist).length, 1);
 });
 
 function withGuide() {

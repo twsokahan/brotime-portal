@@ -11,7 +11,7 @@ const ROUTE_STOPS = ['start', 'stop1', 'end'];
 const ROUTE_LEGS = [0, 1];
 const VENUE_STOPS = ['meet', 'sit'];
 const READ_ALOUD_KEYS = ['label', 'text', 'source'];
-const STEP_TOOLS = ['ichiban', 'guide'];
+const STEP_TOOLS = ['ichiban', 'guide', 'wallpaper'];
 const ICHIBAN_COUNT_PROBLEMS = {
   'bad-count': `每一賞要是 0–${MAX_PER_GRADE} 的整數`,
   empty: '加起來至少要有 1 張',
@@ -414,6 +414,18 @@ function checkIchiban(check, ichiban) {
   if (problem !== null) check.fail('ichiban.grades', ICHIBAN_COUNT_PROBLEMS[problem]);
 }
 
+function checkWallpaper(check, wallpaper) {
+  if (!check.object(wallpaper, 'wallpaper')) return;
+  check.text(wallpaper.title, 'wallpaper.title');
+  if (!check.list(wallpaper.quotes, 'wallpaper.quotes', 1)) return;
+  wallpaper.quotes.forEach((quote, i) => {
+    const path = `wallpaper.quotes[${i}]`;
+    if (!check.object(quote, path)) return;
+    check.text(quote.text, `${path}.text`);
+    check.text(quote.source, `${path}.source`);
+  });
+}
+
 function checkGuide(check, guide) {
   if (!check.object(guide, 'guide')) return;
   check.text(guide.title, 'guide.title');
@@ -504,7 +516,11 @@ export function validateActivity(activity, { fileExists } = {}) {
   if (shouldCheck('steps')) {
     checkSteps(check, activity.steps, {
       cardSets: activity.cardSets,
-      toolSettings: { ichiban: activity.ichiban !== undefined, guide: activity.guide !== undefined },
+      toolSettings: {
+        ichiban: activity.ichiban !== undefined,
+        guide: activity.guide !== undefined,
+        wallpaper: activity.wallpaper !== undefined,
+      },
       hasVenues: activity.venues !== undefined,
       noLiveMode,
     });
@@ -530,6 +546,7 @@ export function validateActivity(activity, { fileExists } = {}) {
   if (activity.surveys !== undefined) checkSurveys(check, activity.surveys);
   if (activity.ichiban !== undefined) checkIchiban(check, activity.ichiban);
   if (activity.guide !== undefined) checkGuide(check, activity.guide);
+  if (activity.wallpaper !== undefined) checkWallpaper(check, activity.wallpaper);
   if (published && fileExists) {
     checkCardImages(check, activity, fileExists);
     checkPdfFiles(check, activity, fileExists);

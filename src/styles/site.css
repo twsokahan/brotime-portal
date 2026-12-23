@@ -3011,3 +3011,160 @@ html[data-zoom="out"]::view-transition-new(root) {
 .step-points li + li {
   margin-top: 8px;
 }
+
+#wallpaper-app {
+  --ticket-paper: #fbf0da;
+  --ticket-red: #c1272d;
+  --ticket-gold: #d9b25f;
+  --ticket-ink: #2b1d14;
+  padding-top: 24px;
+}
+
+.wallpaper-lead {
+  margin: 0 0 20px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.wallpaper-sealed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 320px);
+  margin: 0 auto;
+  padding: 44px 20px 28px;
+  border: 3px solid var(--ticket-red);
+  border-radius: 10px;
+  outline: 1px solid var(--ticket-red);
+  outline-offset: -10px;
+  background: var(--ticket-paper);
+  color: var(--ticket-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.wallpaper-sealed-show {
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--ticket-gold);
+  color: var(--ticket-red);
+  font-weight: 900;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+}
+
+.wallpaper-sealed strong {
+  color: var(--ticket-red);
+  font-size: 84px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.wallpaper-sealed-line {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+}
+
+.wallpaper-sealed-tear {
+  align-self: stretch;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 3px dashed var(--ticket-red);
+  color: var(--ticket-red);
+  font-weight: 700;
+}
+
+.wallpaper-open h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.wallpaper-name {
+  display: grid;
+  gap: 8px;
+}
+
+.wallpaper-name label {
+  font-weight: 700;
+}
+
+.wallpaper-name input {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--box);
+  color: var(--ink);
+  font: inherit;
+  font-size: 19px;
+}
+
+.wallpaper-name small {
+  font-size: 14px;
+}
+
+.wallpaper-frame {
+  margin: 20px auto 0;
+  width: min(100%, 300px);
+}
+
+.wallpaper-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  background: #3d090c;
+  -webkit-touch-callout: default;
+}
+
+.wallpaper-save {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin: 20px 0 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ticket-red);
+  color: #fff;
+  font: inherit;
+  font-size: 19px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.wallpaper-save:disabled {
+  opacity: 0.5;
+}
+
+.wallpaper-hint {
+  margin: 12px 0 0;
+  font-size: 15px;
+  text-align: center;
+}
+
+.live-wallpaper {
+  margin-top: 16px;
+}
+
+.live-wallpaper a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wallpaper-open.is-revealing .wallpaper-frame {
+    animation: wallpaper-reveal 0.6s ease-out both;
+  }
+}
+
+@keyframes wallpaper-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+}

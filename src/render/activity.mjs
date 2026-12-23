@@ -12,6 +12,9 @@ const DEFAULT_THUMB_COUNT = 3;
 const DEFAULT_FIRST_TIME_TITLE = '第一次主持記得';
 const DEFAULT_PRINT_FILES_LEAD = '想印實體卡的話：';
 const HOME_LINK_TEXT = '← 看其他兄弟時光';
+const WALLPAPER_PATH = 'wallpaper/';
+const wallpaperLink = ({ title }) =>
+  `<p class="ichiban-link"><a href="${WALLPAPER_PATH}">${escapeHtml(title)}（大家掃 QR code 做桌布，可以先試一次）</a></p>`;
 const ICHIBAN_LINK = '<p class="ichiban-link"><a href="ichiban/">電子一番賞（不用刮刮卡也能抽）</a></p>';
 const guideLink = (guide) =>
   `<p class="guide-link"><a href="guide/">新手小抄：${escapeHtml(guide.title)}</a></p><p class="hint">可以先傳給第一次來的朋友。</p>`;
@@ -74,7 +77,7 @@ function renderFollowUpTodo(activity, site) {
 function renderPrepare(activity, site) {
   return `<section class="prepare">
 <h2>你要做的</h2>
-${activity.ichiban ? `${ICHIBAN_LINK}\n` : ''}${activity.guide ? `${guideLink(activity.guide)}\n` : ''}<div class="box todo">${renderTodo(activity, site)}</div>
+${activity.ichiban ? `${ICHIBAN_LINK}\n` : ''}${activity.guide ? `${guideLink(activity.guide)}\n` : ''}${activity.wallpaper ? `${wallpaperLink(activity.wallpaper)}\n` : ''}<div class="box todo">${renderTodo(activity, site)}</div>
 </section>`;
 }
 
@@ -231,11 +234,17 @@ function renderStoryCardQrTemplates(activity, site) {
   );
 }
 
+function renderWallpaperQrTemplate(activity, site) {
+  if (!activity.wallpaper) return '';
+  return `<template id="qr-wallpaper">${qrSvg(`${site.baseUrl}a/${activity.id}/${WALLPAPER_PATH}`)}</template>`;
+}
+
 const renderLiveModeParts = (activity, site) => [
   renderStart(),
   renderLiveData(activity, site),
   renderSurveyTemplates(activity, site),
   renderStoryCardQrTemplates(activity, site),
+  renderWallpaperQrTemplate(activity, site),
 ];
 
 export function renderActivityMain({ activity, site, rel }) {

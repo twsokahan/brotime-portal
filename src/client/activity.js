@@ -635,6 +635,13 @@ const beginnerGuide = ({ title, intro, sections }) =>
     ),
   ]);
 
+const wallpaperScan = ({ title }) =>
+  el('figure', { className: 'live-qr live-wallpaper' }, [
+    el('figcaption', { textContent: `大家掃這裡：${title}` }),
+    cloneTemplate('qr-wallpaper'),
+    externalLink('或點這裡打開', 'wallpaper/'),
+  ]);
+
 function participantSurvey() {
   const surveyUrl = document.getElementById('qr-participant').dataset.url;
   return el('div', { className: 'live-survey' }, [
@@ -698,6 +705,7 @@ function showStep(index) {
     step.tool === 'guide' && beginnerGuide(activity.guide),
     ...stepCardViews(step, index),
     step.tool === 'ichiban' && externalLink('打開電子一番賞', 'ichiban/', 'button-link ichiban-open'),
+    step.tool === 'wallpaper' && wallpaperScan(activity.wallpaper),
     step.mapsUrl && externalLink(step.mapsLabel, step.mapsUrl, 'button-link live-maps'),
     !next && participantSurvey(),
     el('div', { className: 'live-nav' }, [

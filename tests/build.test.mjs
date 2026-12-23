@@ -254,6 +254,35 @@ test('a ready activity without an ichiban setting gets no ichiban page', () => {
   assert.ok(!pagesFor(readyActivity(), false).has(ICHIBAN_PAGE));
 });
 
+const WALLPAPER_PAGE = 'a/brunch/wallpaper/index.html';
+
+const withWallpaper = () => ({
+  ...readyActivity(),
+  wallpaper: { title: '謝幕・今晚的一句話', quotes: [{ text: '要真心誠意重視一個人。', source: '《新・人間革命》第21卷〈人性外交〉，約第 108 頁' }] },
+});
+
+test('an activity with a wallpaper setting gets a wallpaper page that loads its script, carries the quotes and leaves LINE', () => {
+  const html = pagesFor(withWallpaper(), false).get(WALLPAPER_PAGE);
+  assert.ok(html, `expected ${WALLPAPER_PAGE}`);
+  assert.ok(html.includes('<script type="module" src="../../../js/wallpaper.js"></script>'));
+  assert.ok(html.includes('<title>謝幕・今晚的一句話｜兄弟早午餐會</title>'));
+  assert.ok(html.includes('要真心誠意重視一個人。'));
+  assert.ok(html.includes('openExternalBrowser'));
+  assert.ok(html.includes('<div class="back"><a href="../../../a/brunch/">← 回到兄弟早午餐會</a></div>'));
+});
+
+test('the activity page of a wallpaper activity links to the wallpaper page and carries its QR code', () => {
+  const html = pagesFor(withWallpaper(), false).get('a/brunch/index.html');
+  assert.ok(html.includes('<a href="wallpaper/">謝幕・今晚的一句話'));
+  assert.ok(html.includes('<template id="qr-wallpaper"><svg'));
+});
+
+test('an activity without a wallpaper setting gets no wallpaper page and no wallpaper QR code', () => {
+  const pages = pagesFor(readyActivity(), false);
+  assert.ok(!pages.has(WALLPAPER_PAGE));
+  assert.ok(!pages.get('a/brunch/index.html').includes('qr-wallpaper'));
+});
+
 const GUIDE_PAGE = 'a/brunch/guide/index.html';
 
 const withGuide = (status) => ({
