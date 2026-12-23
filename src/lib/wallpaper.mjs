@@ -1,8 +1,6 @@
-export const WALLPAPER_SIZE = Object.freeze({ width: 1290, height: 2796 });
-export const QUOTE_TEXT_WIDTH = 850;
-export const QUOTE_FONT_SIZES = Object.freeze([80, 68]);
-export const MAX_QUOTE_LINES = 4;
+export const QUOTE_LINE_CHARS = 12;
 export const MAX_NAME_LENGTH = 12;
+export const DAIMOKU_CARD_SITE = 'https://daimoku.twsokahan.org/';
 
 const PHRASE_END = /[，。；！？]/;
 const TRAILING_PUNCTUATION = /[，。；！？、」』）]+$/;
@@ -52,18 +50,6 @@ export function wrapByPhrase(text, maxChars) {
   return lines;
 }
 
-const longestPhrase = (text) => Math.max(...phrasesOf(text).map(visibleLength));
-
-export function quoteLayout(text, { width = QUOTE_TEXT_WIDTH, sizes = QUOTE_FONT_SIZES, maxLines = MAX_QUOTE_LINES } = {}) {
-  const smallest = sizes.at(-1);
-  const size =
-    sizes.find((candidate) => {
-      const maxChars = Math.floor(width / candidate);
-      return longestPhrase(text) <= maxChars && wrapByPhrase(text, maxChars).length <= maxLines;
-    }) ?? smallest;
-  return { size, lines: wrapByPhrase(text, Math.floor(width / size)) };
-}
-
 export function cleanName(raw) {
   const collapsed = String(raw ?? '').replace(/\s+/g, ' ').trim();
   return Array.from(collapsed).slice(0, MAX_NAME_LENGTH).join('').trim();
@@ -72,4 +58,22 @@ export function cleanName(raw) {
 export function savedQuoteIndex(saved, quoteCount) {
   const index = Number.parseInt(saved, 10);
   return Number.isInteger(index) && index >= 0 && index < quoteCount && String(index) === String(saved) ? index : null;
+}
+
+export const MAX_TEAR_ANGLE = Math.PI / 3;
+export const TEAR_OPEN_ANGLE = Math.PI / 10;
+
+const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+
+export function tearAngle(pivot, grab, pointer, maxAngle = MAX_TEAR_ANGLE) {
+  const from = Math.atan2(grab[1] - pivot[1], grab[0] - pivot[0]);
+  const to = Math.atan2(pointer[1] - pivot[1], pointer[0] - pivot[0]);
+  return clamp(to - from, 0, maxAngle);
+}
+
+export const tearsOff = (angle) => angle >= TEAR_OPEN_ANGLE;
+
+export function daimokuCardUrl({ name, quote }, site = DAIMOKU_CARD_SITE) {
+  const params = new URLSearchParams({ new: name, q: quote.text, s: quote.source });
+  return `${site}#${params}`;
 }

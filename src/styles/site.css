@@ -3012,39 +3012,71 @@ html[data-zoom="out"]::view-transition-new(root) {
   margin-top: 8px;
 }
 
+html:has(#wallpaper-app),
+html:has(#wallpaper-app) > body {
+  background: #070a16;
+  color: #f4ead6;
+  overflow-x: clip;
+}
+
+html:has(#wallpaper-app) .back a {
+  color: #e2bd6e;
+}
+
 #wallpaper-app {
   --ticket-paper: #fbf0da;
   --ticket-red: #c1272d;
   --ticket-gold: #d9b25f;
   --ticket-ink: #2b1d14;
-  padding-top: 24px;
+  --ticket-width: min(100%, 300px);
+  padding-top: 20px;
 }
 
 .wallpaper-lead {
-  margin: 0 0 20px;
+  margin: 0 0 24px;
   text-align: center;
   font-weight: 700;
 }
 
-.wallpaper-sealed {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  width: min(100%, 320px);
+.wallpaper-tear-hint {
+  margin: 28px 0 0;
+  color: #e2bd6e;
+  font-size: 15px;
+  text-align: center;
+}
+
+.wallpaper-ticket {
+  position: relative;
+  width: var(--ticket-width);
   margin: 0 auto;
-  padding: 44px 20px 28px;
-  border: 3px solid var(--ticket-red);
-  border-radius: 10px;
-  outline: 1px solid var(--ticket-red);
-  outline-offset: -10px;
+  transform: translateY(var(--lift, 0));
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
+}
+
+.wallpaper-ticket-body,
+.wallpaper-stub {
+  display: flex;
+  align-items: center;
+  border: 0;
   background: var(--ticket-paper);
   color: var(--ticket-ink);
   font: inherit;
-  cursor: pointer;
+  --notch: radial-gradient(circle 11px at 0 var(--notch-y), transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% var(--notch-y), transparent 98%, #000) right / 51% 100% no-repeat;
+  -webkit-mask: var(--notch);
+  mask: var(--notch);
 }
 
-.wallpaper-sealed-show {
+.wallpaper-ticket-body {
+  --notch-y: 100%;
+  flex-direction: column;
+  gap: 10px;
+  padding: 40px 20px 34px;
+  border-radius: 10px 10px 0 0;
+  box-shadow: inset 0 0 0 3px var(--ticket-paper), inset 0 0 0 5px var(--ticket-red);
+}
+
+.wallpaper-ticket-show {
   padding-bottom: 10px;
   border-bottom: 3px solid var(--ticket-gold);
   color: var(--ticket-red);
@@ -3053,95 +3085,227 @@ html[data-zoom="out"]::view-transition-new(root) {
   text-indent: 0.5em;
 }
 
-.wallpaper-sealed strong {
+.wallpaper-ticket-body strong {
   color: var(--ticket-red);
   font-size: 84px;
   font-weight: 900;
   line-height: 1.2;
 }
 
-.wallpaper-sealed-line {
+.wallpaper-ticket-line {
   font-size: 22px;
   font-weight: 900;
   letter-spacing: 0.2em;
   text-indent: 0.2em;
 }
 
-.wallpaper-sealed-tear {
-  align-self: stretch;
-  margin-top: 20px;
-  padding-top: 20px;
+.wallpaper-ticket-glow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 46px;
+  margin-top: -23px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 170, 80, 0.95), rgba(255, 120, 50, 0.45) 55%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.wallpaper-stub {
+  --notch-y: 0%;
+  position: relative;
+  width: 100%;
+  justify-content: space-around;
+  gap: 12px;
+  padding: 26px 20px 24px;
   border-top: 3px dashed var(--ticket-red);
-  color: var(--ticket-red);
-  font-weight: 700;
+  border-radius: 0 0 10px 10px;
+  transform-origin: 0 0;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.wallpaper-open h1 {
-  margin: 0 0 16px;
-  font-size: 24px;
-  line-height: 1.4;
+.wallpaper-stub:active {
+  cursor: grabbing;
 }
 
-.wallpaper-name {
+.wallpaper-stub-seat {
   display: grid;
-  gap: 8px;
+  gap: 2px;
+  text-align: center;
 }
 
-.wallpaper-name label {
+.wallpaper-stub-seat small {
+  color: var(--ticket-red);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+}
+
+.wallpaper-stub-seat b {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.wallpaper-ticket.is-torn .wallpaper-ticket-glow {
+  transition: opacity 0.5s;
+  opacity: 0 !important;
+}
+
+.wallpaper-stage {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: min(100vw, 460px);
+  margin-inline: calc(50% - min(50vw, 230px));
+  aspect-ratio: 900 / 1086;
+  padding: 17% 0 28px;
+  background: var(--scene) top center / 100% auto no-repeat;
+  container-type: inline-size;
+}
+
+.invitation {
+  display: grid;
+  gap: 14px;
+  width: min(72cqi, 300px);
+  padding: 26px 18px 22px;
+  border-radius: 10px;
+  background: var(--ticket-paper);
+  color: var(--ticket-ink);
+  box-shadow: inset 0 0 0 3px var(--ticket-paper), inset 0 0 0 5px var(--ticket-red), 0 18px 40px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  container-type: inline-size;
+}
+
+.invitation header {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.invitation-show {
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--ticket-gold);
+  color: var(--ticket-red);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+}
+
+.invitation header strong {
+  color: var(--ticket-red);
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  line-height: 1.2;
+}
+
+.invitation-to {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.invitation-to small {
+  color: var(--ticket-red);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+}
+
+.invitation-guest {
+  min-height: 1.5em;
+  margin: 0 8cqi;
+  border-bottom: 2px dotted rgba(43, 29, 20, 0.45);
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  font-size: min(40px, 80cqi / var(--chars, 4));
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.invitation blockquote {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 2px dashed var(--ticket-red);
+}
+
+.invitation blockquote p {
+  margin: 0;
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  font-size: calc(84cqi / 13);
+  font-weight: 700;
+  line-height: 1.65;
+  white-space: nowrap;
+}
+
+.invitation blockquote span,
+.invitation cite {
+  display: block;
+}
+
+.invitation cite {
+  margin-top: 10px;
+  color: var(--ticket-red);
+  font-size: calc(84cqi / 22);
+  font-style: normal;
+}
+
+.wallpaper-panel {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.wallpaper-panel label {
   font-weight: 700;
 }
 
-.wallpaper-name input {
+.wallpaper-panel input {
   width: 100%;
   min-height: 48px;
   padding: 8px 12px;
-  border: 2px solid var(--line);
+  border: 2px solid rgba(226, 189, 110, 0.5);
   border-radius: 8px;
-  background: var(--box);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
   font: inherit;
   font-size: 19px;
 }
 
-.wallpaper-name small {
-  font-size: 14px;
+.wallpaper-panel input::placeholder {
+  color: rgba(244, 234, 214, 0.45);
 }
 
-.wallpaper-frame {
-  margin: 20px auto 0;
-  width: min(100%, 300px);
-}
-
-.wallpaper-preview {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 28px;
-  background: #3d090c;
-  -webkit-touch-callout: default;
-}
-
-.wallpaper-save {
-  display: block;
-  width: 100%;
+.wallpaper-go {
+  display: grid;
+  place-items: center;
   min-height: 52px;
-  margin: 20px 0 0;
-  border: 0;
+  margin-top: 6px;
   border-radius: 8px;
   background: var(--ticket-red);
   color: #fff;
-  font: inherit;
   font-size: 19px;
   font-weight: 900;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.wallpaper-save:disabled {
-  opacity: 0.5;
+.wallpaper-go[aria-disabled="true"] {
+  opacity: 0.45;
 }
 
 .wallpaper-hint {
-  margin: 12px 0 0;
+  margin: 2px 0 0;
+  color: rgba(244, 234, 214, 0.75);
   font-size: 15px;
   text-align: center;
 }
@@ -3156,15 +3320,55 @@ html[data-zoom="out"]::view-transition-new(root) {
   min-height: 44px;
 }
 
+::view-transition-group(wallpaper-card) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.22, 0.9, 0.24, 1);
+}
+
+::view-transition-old(wallpaper-card),
+::view-transition-new(wallpaper-card) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 0.75s;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .wallpaper-open.is-revealing .wallpaper-frame {
-    animation: wallpaper-reveal 0.6s ease-out both;
+  .is-revealing .invitation blockquote span,
+  .is-revealing .invitation cite {
+    animation: wallpaper-rise 0.7s cubic-bezier(0.22, 0.9, 0.24, 1) calc(0.8s + var(--line) * 0.19s) both;
+  }
+
+  .is-revealing .wallpaper-panel {
+    animation: wallpaper-rise 0.6s ease 1.7s both;
+  }
+
+  .wallpaper-stub {
+    animation: wallpaper-stub-nudge 2.6s ease-in-out 1.2s infinite;
+  }
+
+  .wallpaper-stub:active,
+  .wallpaper-ticket.is-torn .wallpaper-stub {
+    animation: none;
   }
 }
 
-@keyframes wallpaper-reveal {
+@keyframes wallpaper-stub-nudge {
+  0%,
+  78%,
+  100% {
+    rotate: 0deg;
+  }
+  86% {
+    rotate: 2.4deg;
+  }
+  93% {
+    rotate: 0.6deg;
+  }
+}
+
+@keyframes wallpaper-rise {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.92);
+    translate: 0 12px;
   }
 }
