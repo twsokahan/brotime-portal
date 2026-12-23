@@ -9,6 +9,7 @@ const FALL_MS = 520;
 const TEAR_VIBRATION_MS = 30;
 const MORPH_NAME = 'wallpaper-card';
 const SHOW_NAME = '人生劇場';
+const IME_KEY_CODE = 229;
 
 const data = JSON.parse(document.getElementById('wallpaper-data').textContent);
 const app = document.getElementById('wallpaper-app');
@@ -78,7 +79,7 @@ function showInvitation(quote, { reveal }) {
     enterKeyHint: 'done',
     value: readSaved(nameKey) ?? '',
   });
-  const go = el('a', { className: 'wallpaper-go', textContent: '做成他的題目卡' });
+  const go = el('a', { className: 'wallpaper-go', textContent: '領取題目卡' });
   const panel = el('div', { className: 'wallpaper-panel' }, [
     el('label', { htmlFor: 'wallpaper-name', textContent: '最近想鼓勵誰？把他的名字寫在招待券上，自己看得到就好。' }),
     input,
@@ -106,7 +107,8 @@ function showInvitation(quote, { reveal }) {
     update();
   });
   input.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') input.blur();
+    const choosingCharacters = event.isComposing || event.keyCode === IME_KEY_CODE;
+    if (event.key === 'Enter' && !choosingCharacters) input.blur();
   });
   go.addEventListener('click', () => {
     if (!go.href) input.focus();
